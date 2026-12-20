@@ -1,6 +1,7 @@
 # Mini Social Post Application — Task Submission
 
-**Candidate name:** Abdul Ahad  
+**Candidate name:** Abdul Ahad
+
 **Project name:** Gather — Mini Social Post Application
 
 ## Links
@@ -34,4 +35,4 @@ Gather is a responsive social feed where members can share short text updates an
 
 ## Deployment notes
 
-The Render API health endpoint was verified and returned `{"status":"ok"}` after connecting to MongoDB Atlas. The Vercel Production deployment is Ready. Render CORS allows the stable frontend domain and the current Vercel deployment alias. Render’s free service can sleep when idle and may take time to wake. Image uploads require Cloudinary credentials, which are not configured in the current deployment; signup, login, text posts, likes, and comments do not depend on Cloudinary.
+The Render API health endpoint was verified and returned `{"status":"ok"}` after connecting to MongoDB Atlas. The Vercel Production deployment is Ready. Render CORS allows the stable frontend domain and the current Vercel deployment alias. Cloudinary credentials have been added to Render. The full image-upload flow has not been exercised with a production account. Render’s free service can sleep when idle and may take time to wake.
