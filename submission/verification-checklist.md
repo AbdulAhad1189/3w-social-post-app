@@ -22,11 +22,12 @@
 - [x] Atlas Data Explorer confirms `social_post_app` contains exactly `posts` and `users` (0 documents at the time checked).
 - [x] Vercel production deployment is Ready and the login page loads.
 - [x] CORS allows the stable production domain and current deployment alias.
+- [x] Cloudinary credentials are configured in Render using the free option; no paid plan was selected.
 - [x] Submission Markdown and PDF are prepared.
 
 ## Remaining manual or credential-dependent items
 
-- [ ] Configure Cloudinary to enable image uploads in production.
+- [ ] Run a real production image upload and verify the delivered image URL.
 - [ ] Create a real account and exercise production signup/login/post/like/comment flows. No test account was added to the live database.
 - [ ] Grant evaluator access to Atlas if they need to inspect the database; the console URL alone does not grant access.
 - [ ] Upload `submission/submission-document.pdf` in the assignment form.
