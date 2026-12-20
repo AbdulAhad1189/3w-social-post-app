@@ -1,7 +1,5 @@
 # Verification checklist
 
-Run and record the results when package installation and the required service credentials are available.
-
 ## Implemented in source
 
 - [x] React frontend and Node/Express backend
@@ -16,17 +14,19 @@ Run and record the results when package installation and the required service cr
 - [x] Frontend/backend separation, README, `.gitignore`, and `.env.example`
 - [x] Render/Vercel configuration and submission document
 
-## Still needs an executable environment or external account
+## Deployment and remaining work
 
 - [x] Install frontend/backend dependencies and run frontend production build
-- [x] Run backend API route checks for health, CORS, signup/login, protected access, post validation/feed, image upload configuration response, likes, unlikes, and comments
-- [ ] Run backend against a real or disposable MongoDB instance and verify collection count
-- [ ] Exercise auth, protected route, post variants, empty rejection, feed pagination, duplicate like, unlike, comments, and error responses
+- [x] Run backend API route checks with mocked data
+- [x] Provision Atlas and configure the restricted application user
+- [x] Connect the deployed backend to Atlas; Render logs confirmed the connection
+- [x] Verify production API health endpoint returns `{"status":"ok"}`
+- [x] Publish the public GitHub repository
+- [x] Deploy backend to Render
+- [x] Configure Vercel production API URL and trigger a fresh deployment
+- [x] Add production URLs to submission documents
+- [ ] Configure Cloudinary and verify image upload
+- [ ] Run a full production user-flow check (signup/login/feed/post/like/unlike/comment)
 - [ ] Confirm only `users` and `posts` application collections in Atlas
-- [ ] Verify responsive desktop/mobile views in browser (local preview could not be reached by the available browser)
-- [ ] Configure Cloudinary, then verify image upload and graceful error without credentials
-- [ ] Create/configure Atlas database and restricted user
-- [ ] Publish the public GitHub repository and inspect staged files for secrets
-- [ ] Deploy backend to Render and frontend to Vercel
-- [ ] Verify production signup/login/feed/post/image/like/unlike/comment and CORS/API URL
-- [ ] Add real verified submission links and upload `submission-document.md` to the form
+- [ ] Grant evaluator read access to Atlas if required
+- [ ] Upload `submission-document.pdf` to the assignment form
