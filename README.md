@@ -70,7 +70,12 @@ Add deployed desktop and mobile screenshots here after deployment.
 
 ## Deployment
 
-Deploy `backend/` as a Render web service and `frontend/` as a Vercel project. Set backend environment variables in Render and `CLIENT_URL` to the deployed frontend origin. Set frontend `VITE_API_URL` to the backend origin, then rebuild. Add the deployed frontend origin to backend CORS. Use a MongoDB Atlas database named `social_post_app`. Deployment URLs are recorded in `submission/submission-details.md` once available.
+- Frontend: https://3w-social-post-app-two.vercel.app
+- Backend: https://threew-social-post-app-2frp.onrender.com
+- API health: https://threew-social-post-app-2frp.onrender.com/api/health
+- MongoDB Atlas project: https://cloud.mongodb.com/v2/6b27b191f35d92560be8b9cb
+
+The deployed backend connects to the Atlas database `social_post_app`. Render CORS allows the stable Vercel frontend origin and the current deployment alias. The Atlas console link requires project membership; it does not expose database credentials. Cloudinary is not configured in the current deployment, so image uploads need Cloudinary credentials. Text posts, authentication, likes, and comments are available without them. Render's free instance may take 50 seconds or more to wake after inactivity.
 
 ## Author
 
