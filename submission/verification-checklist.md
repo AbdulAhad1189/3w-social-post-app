@@ -1,32 +1,33 @@
 # Verification checklist
 
-## Implemented in source
+## Assignment features
 
-- [x] React frontend and Node/Express backend
-- [x] MongoDB/Mongoose models with exactly `users` and `posts` collections
-- [x] Signup, login, JWT auth, and bcrypt password hashing
-- [x] Text, image, and combined post flow with empty-post rejection
-- [x] Public feed, author names, timestamps, likes and comments counts
-- [x] Like/unlike with `$addToSet` duplicate prevention; liker names embedded in post
-- [x] Embedded comments with commenter name and timestamp
-- [x] Optimistic like and comment updates
-- [x] Responsive Material UI; no TailwindCSS
-- [x] Frontend/backend separation, README, `.gitignore`, and `.env.example`
-- [x] Render/Vercel configuration and submission document
+- [x] React frontend and Node/Express backend; Material UI used, no TailwindCSS
+- [x] Signup/login with bcrypt password hashing and JWT authentication
+- [x] Text-only, image-only, and combined post support; empty posts rejected
+- [x] Public paginated feed with author, timestamp, likes and comments counts
+- [x] Like/unlike with duplicate prevention and liker usernames stored in each post
+- [x] Embedded comments with commenter username and timestamp
+- [x] Optimistic UI updates for likes and comments
+- [x] Responsive CSS breakpoints included for desktop and mobile
+- [x] Separate frontend/backend folders, README, `.gitignore`, `.env.example`
 
-## Deployment and remaining work
+## Verification performed
 
-- [x] Install frontend/backend dependencies and run frontend production build
-- [x] Run backend API route checks with mocked data
-- [x] Provision Atlas and configure the restricted application user
-- [x] Connect the deployed backend to Atlas; Render logs confirmed the connection
-- [x] Verify production API health endpoint returns `{"status":"ok"}`
-- [x] Publish the public GitHub repository
-- [x] Deploy backend to Render
-- [x] Configure Vercel production API URL and trigger a fresh deployment
-- [x] Add production URLs to submission documents
-- [ ] Configure Cloudinary and verify image upload
-- [ ] Run a full production user-flow check (signup/login/feed/post/like/unlike/comment)
-- [ ] Confirm only `users` and `posts` application collections in Atlas
-- [ ] Grant evaluator read access to Atlas if required
-- [ ] Upload `submission-document.pdf` to the assignment form
+- [x] Backend automated tests: 7 passed, 0 failed. These cover health/CORS, signup/hash, login/auth, post validation/feed, Cloudinary configuration response, likes/unlikes/comments, and the two-model constraint.
+- [x] Frontend production build completed successfully.
+- [x] Render deployment is live; logs show MongoDB connected and API listening on its assigned port.
+- [x] Production API health endpoint returns `{"status":"ok"}`.
+- [x] Public posts endpoint returns a valid empty feed response.
+- [x] Atlas Data Explorer confirms `social_post_app` contains exactly `posts` and `users` (0 documents at the time checked).
+- [x] Vercel production deployment is Ready and the login page loads.
+- [x] CORS allows the stable production domain and current deployment alias.
+- [x] Submission Markdown and PDF are prepared.
+
+## Remaining manual or credential-dependent items
+
+- [ ] Configure Cloudinary to enable image uploads in production.
+- [ ] Create a real account and exercise production signup/login/post/like/comment flows. No test account was added to the live database.
+- [ ] Grant evaluator access to Atlas if they need to inspect the database; the console URL alone does not grant access.
+- [ ] Upload `submission/submission-document.pdf` in the assignment form.
+- [ ] Review the live app at a mobile viewport; responsive breakpoints are in place, but a live mobile screenshot was not captured.
