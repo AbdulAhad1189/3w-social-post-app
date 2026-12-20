@@ -1,15 +1,17 @@
 # Mini Social Post Application — Task Submission
 
-**Candidate name:** Abdul Ahad
-
+**Candidate name:** Abdul Ahad  
 **Project name:** Gather — Mini Social Post Application
 
 ## Links
 
-- **Frontend:** BLOCKED — add the verified Vercel URL after deployment.
-- **Public GitHub repository:** BLOCKED — add the public repository URL after GitHub authentication and publication.
-- **MongoDB:** Share the MongoDB Atlas project or database overview URL with evaluator read access. Never share an Atlas connection string or credentials. No Atlas URL is configured yet.
-- **Backend API:** BLOCKED — add the verified Render URL after deployment.
+- **Frontend:** https://3w-social-post-app-two.vercel.app/login
+- **Public GitHub repository:** https://github.com/AbdulAhad1189/3w-social-post-app
+- **Backend API:** https://threew-social-post-app-2frp.onrender.com
+- **API health check:** https://threew-social-post-app-2frp.onrender.com/api/health
+- **MongoDB Atlas project:** https://cloud.mongodb.com/v2/6b27b191f35d92560be8b9cb
+
+The Atlas link opens the project console for an authorized Atlas member. Evaluators need to be granted Atlas access separately if they must inspect the database. Do not share a MongoDB connection string, username, or password in this document.
 
 ## Technology stack
 
@@ -30,6 +32,6 @@ Gather is a responsive social feed where members can share short text updates an
 - Responsive Material UI layout, loading states, empty states, and error feedback.
 - Exactly two application MongoDB collections: `users` and `posts`.
 
-## Deployment and verification
+## Deployment notes
 
-Local project is prepared with Vercel SPA rewrites and a Render blueprint. No production URLs or deployment claims are made until account access and credentials are configured and the deployed application is verified.
+The Render API health endpoint was verified and returned `{"status":"ok"}` after connecting to MongoDB Atlas. Vercel Production was redeployed after configuring `VITE_API_URL`; the deployment may take a short time to finish. Render’s free service can sleep when idle and may take time to wake. Image uploads require Cloudinary credentials, which are not configured in the current deployment; signup, login, text posts, likes, and comments do not depend on Cloudinary.
