@@ -1,20 +1,22 @@
 # Submission details
 
-**Project:** Mini Social Post Application (Gather)
-
+**Project:** Mini Social Post Application (Gather)  
 **Candidate:** Abdul Ahad
 
 | Form field | Value |
 |---|---|
-| Frontend link | BLOCKED — set after Vercel deployment |
-| Public GitHub repository | BLOCKED — GitHub CLI is unavailable and no remote is configured |
-| MongoDB link | MongoDB Atlas project or database overview URL, shared with the evaluator using Atlas access controls. Do not submit a connection string or a URL containing credentials. No Atlas project URL is available yet. |
-| Backend link | BLOCKED — set after Render deployment |
+| Frontend link | https://3w-social-post-app-two.vercel.app/login |
+| Public GitHub repository | https://github.com/AbdulAhad1189/3w-social-post-app |
+| MongoDB link | https://cloud.mongodb.com/v2/6b27b191f35d92560be8b9cb (Atlas project console; evaluator access must be granted separately if required) |
+| Backend link | https://threew-social-post-app-2frp.onrender.com |
+
+## Deployment status
+
+- Render API health check: https://threew-social-post-app-2frp.onrender.com/api/health — verified response: `{"status":"ok"}`.
+- Render connected to MongoDB Atlas database `social_post_app`.
+- Vercel Production deployment was triggered after setting `VITE_API_URL` to the Render API origin. Check Vercel Deployments if the updated build is not yet visible.
+- Cloudinary is not configured. Image upload requires Cloudinary credentials; text posts, authentication, likes, and comments are available without them.
 
 ## MongoDB submission guidance
 
-The application targets the `social_post_app` Atlas database and uses only the `users` and `posts` application collections. For the form’s MongoDB Link field, provide the Atlas project or database overview URL only after granting the evaluator suitable read access through Atlas. Never put the MongoDB connection string, username, password, API key, or other secret in this document or the form.
-
-## Current status
-
-The frontend and backend dependencies are installed. The frontend production build and six mocked API checks pass. A real MongoDB integration run is blocked because Windows Application Control will not launch `mongod`; frontend visual review is blocked because the available browser cannot reach local loopback. Atlas setup, GitHub publication, and deployments still need account access and configuration. Replace the placeholder links only after those steps succeed.
+The application uses the `social_post_app` database and exactly two application collections: `users` and `posts`. The Atlas console URL is not public database access. Grant the evaluator read access using Atlas project access controls if database inspection is part of the submission. Never submit the connection string, database username, password, or other secrets.
