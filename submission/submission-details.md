@@ -14,7 +14,8 @@
 
 - Render API health check: https://threew-social-post-app-2frp.onrender.com/api/health — verified response: `{"status":"ok"}`.
 - Render connected to MongoDB Atlas database `social_post_app`.
-- Vercel Production deployment was triggered after setting `VITE_API_URL` to the Render API origin. Check Vercel Deployments if the updated build is not yet visible.
+- Vercel Production deployment is Ready with `VITE_API_URL` set to the Render API origin.
+- Render CORS allows the stable Vercel Production URL and the current Vercel deployment alias.
 - Cloudinary is not configured. Image upload requires Cloudinary credentials; text posts, authentication, likes, and comments are available without them.
 
 ## MongoDB submission guidance
