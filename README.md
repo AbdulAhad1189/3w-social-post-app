@@ -43,7 +43,7 @@ Run the backend route and authentication checks with `npm test` from `backend/`.
 
 Backend: `MONGODB_URI`, `JWT_SECRET`, `CLIENT_URL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, and optional `PORT`. Frontend: `VITE_API_URL` (API origin, no `/api` suffix). Never commit `.env` files.
 
-Image uploads require Cloudinary credentials. Auth and text posts work without Cloudinary configured; image upload returns a clear configuration error.
+Image uploads require Cloudinary credentials. The deployed Render service has its Cloudinary credentials configured. Do not place those values in source code or documentation.
 
 ## API overview
 
@@ -75,7 +75,7 @@ Add deployed desktop and mobile screenshots here after deployment.
 - API health: https://threew-social-post-app-2frp.onrender.com/api/health
 - MongoDB Atlas project: https://cloud.mongodb.com/v2/6b27b191f35d92560be8b9cb
 
-The deployed backend connects to the Atlas database `social_post_app`. Render CORS allows the stable Vercel frontend origin and the current deployment alias. The Atlas console link requires project membership; it does not expose database credentials. Cloudinary is not configured in the current deployment, so image uploads need Cloudinary credentials. Text posts, authentication, likes, and comments are available without them. Render's free instance may take 50 seconds or more to wake after inactivity.
+The deployed backend connects to the Atlas database `social_post_app`. Render CORS allows the stable Vercel frontend origin and the current deployment alias. Cloudinary credentials are configured in Render for image uploads. The Atlas console link requires project membership; it does not expose database credentials. Render's free instance may take 50 seconds or more to wake after inactivity.
 
 ## Author
 
