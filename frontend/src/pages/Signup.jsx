@@ -1,0 +1,14 @@
+import { useState } from 'react';
+import { Alert, Button, CircularProgress, TextField } from '@mui/material';
+import { ArrowForwardRounded, AutoAwesome } from '@mui/icons-material';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { api, errorMessage } from '../services/api';
+
+export default function Signup() {
+  const { user, signIn } = useAuth(); const navigate = useNavigate();
+  const [form, setForm] = useState({ name: '', email: '', password: '' }); const [error, setError] = useState(''); const [loading, setLoading] = useState(false);
+  if (user) return <Navigate to="/feed" replace />;
+  const submit = async (event) => { event.preventDefault(); setLoading(true); setError(''); try { const { data } = await api.post('/auth/signup', form); signIn(data); navigate('/feed', { replace: true }); } catch (requestError) { setError(errorMessage(requestError)); } finally { setLoading(false); } };
+  return <main className="auth-page"><section className="auth-welcome"><div className="welcome-content"><span className="welcome-kicker"><AutoAwesome /> A place for the everyday</span><h1>Your people.<br />Your moments.<br /><em>Your space.</em></h1><p>Little updates make the best connections. There’s room for yours here.</p><div className="welcome-orbit orbit-one" /><div className="welcome-orbit orbit-two" /></div><span className="welcome-foot">A community, one moment at a time.</span></section><section className="auth-side"><div className="auth-card"><div className="auth-mobile-brand"><AutoAwesome /> gather<span>.</span></div><span className="auth-overline">YOUR COMMUNITY AWAITS</span><h2>Come on in.</h2><p className="auth-subtitle">Create a space to share your little moments.</p>{error && <Alert severity="error" className="auth-alert">{error}</Alert>}<form onSubmit={submit} className="auth-form"><TextField label="Your name" autoComplete="name" required fullWidth inputProps={{ minLength: 2, maxLength: 50 }} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} /><TextField label="Email address" type="email" autoComplete="email" required fullWidth value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /><TextField label="Password" type="password" autoComplete="new-password" helperText="At least 8 characters" required fullWidth inputProps={{ minLength: 8, maxLength: 72 }} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} /><Button type="submit" variant="contained" size="large" disableElevation disabled={loading} endIcon={loading ? <CircularProgress size={18} color="inherit" /> : <ArrowForwardRounded />} fullWidth>Create your account</Button></form><div className="auth-switch">Already have an account? <Link to="/login">Sign in</Link></div><div className="auth-legal">By joining, you’re agreeing to keep this a thoughtful, friendly space.</div></div></section></main>;
+}
