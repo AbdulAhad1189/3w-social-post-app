@@ -1,6 +1,7 @@
 # Submission details
 
-**Project:** Mini Social Post Application (Gather)  
+**Project:** Mini Social Post Application (Gather)
+
 **Candidate:** Abdul Ahad
 
 | Form field | Value |
@@ -16,7 +17,7 @@
 - Render connected to MongoDB Atlas database `social_post_app`.
 - Vercel Production deployment is Ready with `VITE_API_URL` set to the Render API origin.
 - Render CORS allows the stable Vercel Production URL and the current Vercel deployment alias.
-- Cloudinary is not configured. Image upload requires Cloudinary credentials; text posts, authentication, likes, and comments are available without them.
+- Cloudinary credentials are configured in Render on the free option. The full image-upload flow has not been exercised with a production account.
 
 ## MongoDB submission guidance
 
